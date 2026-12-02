@@ -1,6 +1,57 @@
 {
  "topics": [
   {
+   "slug": "cagrisema",
+   "drug": "Cagrisema",
+   "model_version": "0.1",
+   "updated": "2026-12-01",
+   "kalshi_url": "https://kalshi.com/markets/kxfdaapprove",
+   "rows": [
+    {
+     "as_of": "2026-12-01",
+     "outcome": "Before Jan 1, 2027",
+     "deadline": "2027-01-01",
+     "model": 0.6996,
+     "model_p10": 0.596,
+     "model_p90": 0.7906,
+     "kalshi_bid": 0.81,
+     "kalshi_ask": 0.87,
+     "kalshi_mid": 0.84,
+     "model_version": "0.1"
+    },
+    {
+     "as_of": "2026-12-01",
+     "outcome": "Before Jul 1, 2027",
+     "deadline": "2027-07-01",
+     "model": 0.761,
+     "model_p10": 0.6499,
+     "model_p90": 0.8582,
+     "kalshi_bid": 0.87,
+     "kalshi_ask": 0.93,
+     "kalshi_mid": 0.9,
+     "model_version": "0.1"
+    },
+    {
+     "as_of": "2026-12-01",
+     "outcome": "Before Jan 1, 2028",
+     "deadline": "2028-01-01",
+     "model": 0.8446,
+     "model_p10": 0.7672,
+     "model_p90": 0.9086,
+     "kalshi_bid": 0.87,
+     "kalshi_ask": 0.93,
+     "kalshi_mid": 0.9,
+     "model_version": "0.1"
+    }
+   ],
+   "changelog": [
+    {
+     "version": "0.1",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
    "slug": "cytisinicline",
    "drug": "Cytisinicline",
    "model_version": "4.0",
