@@ -4,7 +4,7 @@
    "slug": "cagrisema",
    "drug": "Cagrisema",
    "model_version": "0.1",
-   "updated": "2026-12-06",
+   "updated": "2026-12-07",
    "kalshi_url": "https://kalshi.com/markets/kxfdaapprove",
    "rows": [
     {
@@ -68,6 +68,18 @@
      "model_version": "0.1"
     },
     {
+     "as_of": "2026-12-07",
+     "outcome": "Before Jan 1, 2027",
+     "deadline": "2027-01-01",
+     "model": 0.6946,
+     "model_p10": 0.5925,
+     "model_p90": 0.7835,
+     "kalshi_bid": 0.88,
+     "kalshi_ask": 0.94,
+     "kalshi_mid": 0.91,
+     "model_version": "0.1"
+    },
+    {
      "as_of": "2026-12-01",
      "outcome": "Before Jul 1, 2027",
      "deadline": "2027-07-01",
@@ -125,6 +137,18 @@
      "kalshi_bid": 0.89,
      "kalshi_ask": 0.93,
      "kalshi_mid": 0.91,
+     "model_version": "0.1"
+    },
+    {
+     "as_of": "2026-12-07",
+     "outcome": "Before Jul 1, 2027",
+     "deadline": "2027-07-01",
+     "model": 0.7634,
+     "model_p10": 0.6529,
+     "model_p90": 0.8596,
+     "kalshi_bid": 0.93,
+     "kalshi_ask": 0.98,
+     "kalshi_mid": 0.955,
      "model_version": "0.1"
     },
     {
@@ -186,6 +210,18 @@
      "kalshi_ask": 0.95,
      "kalshi_mid": 0.93,
      "model_version": "0.1"
+    },
+    {
+     "as_of": "2026-12-07",
+     "outcome": "Before Jan 1, 2028",
+     "deadline": "2028-01-01",
+     "model": 0.845,
+     "model_p10": 0.7674,
+     "model_p90": 0.9082,
+     "kalshi_bid": 0.98,
+     "kalshi_ask": 0.99,
+     "kalshi_mid": 0.985,
+     "model_version": "0.1"
     }
    ],
    "changelog": [
@@ -199,7 +235,7 @@
    "slug": "cytisinicline",
    "drug": "Cytisinicline",
    "model_version": "4.0",
-   "updated": "2026-12-06",
+   "updated": "2026-12-07",
    "kalshi_url": "https://kalshi.com/markets/kxfdaapprove/will-the-fda-approve-drug/kxfdaapprove-cyt",
    "rows": [
     {
@@ -588,6 +624,18 @@
     },
     {
      "as_of": "2026-12-06",
+     "outcome": "Before Jan 1, 2027",
+     "deadline": "2027-01-01",
+     "model": 0.0,
+     "model_p10": 0.0,
+     "model_p90": 0.0,
+     "kalshi_bid": 0.01,
+     "kalshi_ask": 0.06,
+     "kalshi_mid": 0.035,
+     "model_version": "4.0"
+    },
+    {
+     "as_of": "2026-12-07",
      "outcome": "Before Jan 1, 2027",
      "deadline": "2027-01-01",
      "model": 0.0,
@@ -993,6 +1041,18 @@
      "kalshi_ask": 0.48,
      "kalshi_mid": 0.475,
      "model_version": "4.0"
+    },
+    {
+     "as_of": "2026-12-07",
+     "outcome": "Before Jul 1, 2027",
+     "deadline": "2027-07-01",
+     "model": 0.6965,
+     "model_p10": 0.5858,
+     "model_p90": 0.801,
+     "kalshi_bid": 0.47,
+     "kalshi_ask": 0.48,
+     "kalshi_mid": 0.475,
+     "model_version": "4.0"
     }
    ],
    "changelog": [
@@ -1042,7 +1102,7 @@
    "slug": "retatrutide",
    "drug": "Retatrutide",
    "model_version": "7.6",
-   "updated": "2026-12-06",
+   "updated": "2026-12-07",
    "kalshi_url": "https://kalshi.com/markets/kxfdaretatrutide",
    "rows": [
     {
@@ -1515,6 +1575,18 @@
     },
     {
      "as_of": "2026-12-06",
+     "outcome": "Before Jan 1, 2027",
+     "deadline": "2027-01-01",
+     "model": 0.0009,
+     "model_p10": 0.0,
+     "model_p90": 0.0026,
+     "kalshi_bid": 0.01,
+     "kalshi_ask": 0.02,
+     "kalshi_mid": 0.015,
+     "model_version": "7.6"
+    },
+    {
+     "as_of": "2026-12-07",
      "outcome": "Before Jan 1, 2027",
      "deadline": "2027-01-01",
      "model": 0.0009,
@@ -2006,6 +2078,18 @@
      "model_version": "7.6"
     },
     {
+     "as_of": "2026-12-07",
+     "outcome": "Before Jul 1, 2027",
+     "deadline": "2027-07-01",
+     "model": 0.0504,
+     "model_p10": 0.0094,
+     "model_p90": 0.1084,
+     "kalshi_bid": 0.07,
+     "kalshi_ask": 0.08,
+     "kalshi_mid": 0.075,
+     "model_version": "7.6"
+    },
+    {
      "as_of": "2026-11-11",
      "outcome": "Before Jan 1, 2028",
      "deadline": "2028-01-01",
@@ -2264,6 +2348,18 @@
      "model": 0.4554,
      "model_p10": 0.3259,
      "model_p90": 0.5871,
+     "kalshi_bid": 0.6,
+     "kalshi_ask": 0.64,
+     "kalshi_mid": 0.62,
+     "model_version": "7.6"
+    },
+    {
+     "as_of": "2026-12-07",
+     "outcome": "Before Jan 1, 2028",
+     "deadline": "2028-01-01",
+     "model": 0.4555,
+     "model_p10": 0.326,
+     "model_p90": 0.5877,
      "kalshi_bid": 0.6,
      "kalshi_ask": 0.64,
      "kalshi_mid": 0.62,
@@ -2534,6 +2630,18 @@
      "model_version": "7.6"
     },
     {
+     "as_of": "2026-12-07",
+     "outcome": "Before Jul 1, 2028",
+     "deadline": "2028-07-01",
+     "model": 0.7582,
+     "model_p10": 0.6546,
+     "model_p90": 0.8522,
+     "kalshi_bid": 0.85,
+     "kalshi_ask": 0.89,
+     "kalshi_mid": 0.87,
+     "model_version": "7.6"
+    },
+    {
      "as_of": "2026-11-11",
      "outcome": "Before Jan 1, 2029",
      "deadline": "2029-01-01",
@@ -2796,6 +2904,18 @@
      "kalshi_ask": 0.9,
      "kalshi_mid": 0.885,
      "model_version": "7.6"
+    },
+    {
+     "as_of": "2026-12-07",
+     "outcome": "Before Jan 1, 2029",
+     "deadline": "2029-01-01",
+     "model": 0.8564,
+     "model_p10": 0.785,
+     "model_p90": 0.9171,
+     "kalshi_bid": 0.87,
+     "kalshi_ask": 0.9,
+     "kalshi_mid": 0.885,
+     "model_version": "7.6"
     }
    ],
    "changelog": [
@@ -2881,7 +3001,7 @@
    "slug": "vamikibart",
    "drug": "Vamikibart",
    "model_version": "0.6",
-   "updated": "2026-12-06",
+   "updated": "2026-12-07",
    "kalshi_url": "https://kalshi.com/markets/kxvamikibart",
    "rows": [
     {
@@ -3086,6 +3206,18 @@
      "kalshi_bid": 0.71,
      "kalshi_ask": 0.75,
      "kalshi_mid": 0.73,
+     "model_version": "0.6"
+    },
+    {
+     "as_of": "2026-12-07",
+     "outcome": "a full approval or an accelerated approval",
+     "deadline": "2027-08-01",
+     "model": 0.369,
+     "model_p10": 0.2559,
+     "model_p90": 0.4799,
+     "kalshi_bid": 0.64,
+     "kalshi_ask": 0.71,
+     "kalshi_mid": 0.675,
      "model_version": "0.6"
     }
    ],
