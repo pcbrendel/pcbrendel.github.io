@@ -29,6 +29,7 @@ title: Causal Toolkit
 * [episensr](https://cran.r-project.org/web/packages/episensr/index.html)
 * [EValue](https://cran.r-project.org/web/packages/EValue/index.html)
 * [ggdag](https://cran.r-project.org/web/packages/ggdag/index.html)
+* [grf](https://cran.r-project.org/web/packages/grf/index.html)
 * [MatchIt](https://cran.r-project.org/web/packages/MatchIt/index.html)
 * [multibias](https://cran.r-project.org/web/packages/multibias/index.html) (*of course*)
 * [sensemakr](https://cran.r-project.org/web/packages/sensemakr/index.html)
@@ -41,5 +42,7 @@ title: Causal Toolkit
 
 * [causallib](https://pypi.org/project/causallib/)
 * [causalml](https://pypi.org/project/causalml/)
+* [Causica](https://pypi.org/project/causica/)
 * [dowhy](https://pypi.org/project/dowhy/)
+* [diff-diff](https://pypi.org/project/diff-diff/)
 * [EconML](https://pypi.org/project/econml/)
