@@ -1,11 +1,14 @@
-/* Trial Odds landing page (trialodds/index.html). Charcoal text hero, two method panels, a ledger of latest forecasts. */
+/* Shared by both Trial Odds pages: the landing page (trialodds/index.html: charcoal text hero, two method panels, a ledger
+   of latest forecasts) and the charts (trialodds/forecasts.html: a compact version of the hero; its own styles are in the page). */
 .tol {
-  --bone: #f4f3ee; --dart: #1f4e9c; --wota: #11776a; --market: #d96a10;
+  --bone: #f4f3ee; --dart: #1f4e9c; --wota: #11776a; --market: #d96a10; --market-text: #a84e05;
   --t-ink: #1b1b1a; --t-ink-2: #52514e; --rule: #cfcec5;
   display: block; color: var(--t-ink); font-size: 17px; line-height: 1.55;
+  overflow-x: clip;   /* the slide-in when switching drugs would otherwise widen the page on phones */
 }
-.tol h1, .tol h2, .tol h3, .tol p { margin: 0; }
-.tol p { line-height: inherit; }
+/* :where keeps these resets weak, so any class can set its own margins. */
+:where(.tol) p { margin: 0; line-height: inherit; }
+:where(.tol) h1, :where(.tol) h2, :where(.tol) h3 { margin: 0; }
 .tol h1, .tol h2, .tol h3 { text-wrap: balance; }
 .tol :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .tol-wrap { max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
@@ -29,6 +32,14 @@
 .tol-plain, .tol-plain:hover, .tol-plain:focus { margin-left: 22px; color: var(--bone); text-decoration: underline;
            text-underline-offset: 5px; text-decoration-color: #77756c; }
 .tol-plain:hover { text-decoration-color: currentColor; }
+
+/* Compact hero for inner pages: the brand links back to the landing page. */
+.tol-hero-sm { padding: 74px 0 26px; }
+.tol-hero-sm .tol-brand { margin-bottom: 12px; }
+.tol-brand a, .tol-brand a:hover, .tol-brand a:focus { color: var(--bone); text-decoration: underline; text-underline-offset: 5px;
+           text-decoration-color: #77756c; }
+.tol-brand a:hover { text-decoration-color: currentColor; }
+.tol-hero-sm h1 { font-size: clamp(33px, 4vw, 48px); }
 
 .tol-methods { padding-top: 84px; padding-bottom: 92px; }
 .tol-methods h2, .tol-live h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; }
@@ -70,7 +81,7 @@
 .tol-dot { position: absolute; top: 20px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; border: 2px solid var(--bone); }
 .tol-val { position: absolute; transform: translateX(-50%); font-size: 15px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .tol-val-a { top: 0; color: var(--dart); }
-.tol-val-b { top: 42px; color: #a84e05; }
+.tol-val-b { top: 42px; color: var(--market-text); }
 
 .tol-note { padding-top: 36px; font-size: 15px; color: var(--t-ink-2); }
 .tol-note p { max-width: 46em; }
@@ -78,7 +89,7 @@
                    text-decoration-color: rgba(138, 100, 0, 0.5); text-underline-offset: 4px; }
 .tol-note button:hover { text-decoration-style: solid; text-decoration-color: var(--amber); }
 
-@media (min-width: 768px) { .tol-hero { padding: 150px 0 96px; } }
+@media (min-width: 768px) { .tol-hero { padding: 150px 0 96px; } .tol-hero-sm { padding: 116px 0 32px; } }
 @media (max-width: 860px) {
   .tol-pair { grid-template-columns: minmax(0, 1fr); }
   .tol-methods { padding-top: 60px; padding-bottom: 64px; }

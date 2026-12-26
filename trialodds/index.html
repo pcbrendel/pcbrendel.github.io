@@ -2,7 +2,7 @@
 layout: base
 title: Trial Odds
 meta-description: AI agents forecasting clinical trial results and FDA decisions, charted daily against the Kalshi prediction market.
-css: "/css/trialodds-home.css"
+css: "/css/trialodds.css"
 ---
 <script>
   // The charts used to live here, so links like /trialodds/#retatrutide move on to the forecasts page.
@@ -93,7 +93,7 @@ css: "/css/trialodds-home.css"
       {% assign b_txt = b | round | append: "%" %}{% if b < 0.5 %}{% assign b_txt = "<1%" %}{% endif %}
       {% if a < b %}{% assign left = a %}{% assign width = b | minus: a %}{% else %}{% assign left = b %}{% assign width = a | minus: b %}{% endif %}
       {% assign bg = site.data.trialodds_background[t.slug] %}
-      <a class="tol-row" href="{{ forecasts_url }}#{{ t.slug }}">
+      <a class="tol-row" href="{{ forecasts_url }}#{{ t.slug }}/{{ pick.deadline }}">
         <span><strong>{{ t.drug }}</strong>{% if bg.indication %}<small>{{ bg.indication }}</small>{% endif %}<small>FDA approval before {{ pick.deadline | date: "%b %-d, %Y" }}</small></span>
         <span class="tol-scale" role="img" aria-label="DART {{ a_txt | escape }}, Kalshi {{ b_txt | escape }}">
           <i class="tol-gap" style="left:{{ left }}%;width:{{ width }}%"></i>
@@ -109,9 +109,5 @@ css: "/css/trialodds-home.css"
   </div>
 </section>
 
-<div class="tol-wrap tol-note">
-  <button type="button" data-faq-open aria-haspopup="dialog">Frequently Asked Questions</button>
-  <p>Trial Odds is in beta, so forecasts may be revised. Feedback is welcome on X at <a href="https://x.com/{{ site.author.x }}" target="_blank" rel="noopener">@{{ site.author.x }}</a>. For informational purposes only. Not investment advice.</p>
-</div>
-{% capture faq %}{% include_relative faq.md %}{% endcapture %}{% include trialodds-faq.html %}
+{% capture faq %}{% include_relative faq.md %}{% endcapture %}{% include trialodds-note.html %}
 </main>

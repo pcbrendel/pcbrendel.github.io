@@ -1,31 +1,20 @@
 ---
+layout: base
 title: Trial Odds Forecasts
 permalink: /trialodds/forecasts/
-subtitle: DART (Drug Approval Release Timing) forecasts for medication markets on Kalshi
-# Shown in the header; plain `subtitle` stays for meta/og descriptions.
-subtitle-html: '<span class="to-dart">DART</span> <span class="to-dart-expand">(Drug Approval Release Timing)</span> forecasts for medication markets on Kalshi'
 meta-description: DART model forecasts of whether drugs win FDA approval before each Kalshi market's deadline, charted against Kalshi prices.
-badge: Beta
-wide: true
+css: "/css/trialodds.css"
 ---
 
 <style>
-  /* Header subtitle: smaller than the theme default (27px) so it sits clearly under the title. */
-  .intro-header .page-heading .page-subheading { font-size: 20px; line-height: 1.35; }
-  .to-dart { font-weight: 800; letter-spacing: 0.08em; color: #1f4e9c; }
-  .to-dart-expand { color: #898781; }
   .to { --model: #1f4e9c; --market: #d96a10; --ink: #1b1b1a; --ink-2: #52514e; --muted: #898781;
         --grid: #e6e5df; --axis: #c3c2b7; --surface: #ffffff; color: var(--ink); }
   .to-c-model { color: var(--model); }
   .to-c-market { color: var(--market); }
-  .to-home { display: inline-block; margin-top: 28px; font-size: 14px; color: var(--amber, #8A6400); text-decoration: underline dotted;
-             text-decoration-color: rgba(138, 100, 0, 0.5); text-underline-offset: 4px; }
-  .to-home::before { content: "\2190"; display: inline-block; margin-right: 6px; }
-  .to-home:hover, .to-home:focus-visible { color: var(--amber, #8A6400); text-decoration-style: solid; }
-  .to-nav { display: flex; align-items: center; gap: 12px; margin: 20px 0 8px; }
+  .to-nav { display: flex; align-items: center; gap: 12px; margin: 36px 0 8px; }
   /* Which Trial Odds model the forecasts below come from. */
   .to-title { position: relative; flex: 0 1 auto; min-width: 0; }
-  .to-topic { margin: 0; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
+  .to-topic { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
   .to-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .to-chev { width: 10px; height: 10px; flex: none; border: solid var(--ink-2); border-width: 0 2px 2px 0;
              transform: translateY(-3px) rotate(45deg); }
@@ -57,10 +46,10 @@ wide: true
   @keyframes to-in-r { from { opacity: 0; transform: translateX(24px); } }
   @keyframes to-in-l { from { opacity: 0; transform: translateX(-24px); } }
   @media (prefers-reduced-motion: reduce) { .to-panel.from-r, .to-panel.from-l { animation: none; } }
-  .to-meta { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+  .to-meta { font-size: 15px; color: var(--muted); margin: 0 0 20px; }
   /* Drug background (from _data/trialodds_background.yml): facts, summary, then a closed disclosure. */
   .to-bg { margin: -8px 0 20px; max-width: 750px; }
-  .to-facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; font-size: 14px; color: var(--ink-2); }
+  .to-facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; font-size: 15px; color: var(--ink-2); }
   .to-facts div { display: flex; gap: 6px; }
   .to-facts dt { font-weight: 400; color: var(--muted); }
   .to-facts dd { margin: 0; font-weight: 600; color: var(--ink); }
@@ -81,30 +70,26 @@ wide: true
              border: 1px solid var(--axis); border-radius: 999px; background: var(--surface); cursor: pointer; }
   .to-pick:hover { border-color: var(--ink-2); }
   .to-pick[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
-  .to-figs { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--ink-2); margin: 0 0 10px; }
-  .to-figs b { color: var(--ink); font-weight: 700; }
-  .to-key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .to-figs { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; color: var(--ink-2); margin: 0 0 10px; }
+  .to-figs b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .to-figs .to-c-market { color: var(--market-text); }
+  .to-key { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; }
   .to-chart { position: relative; height: 260px; }
-  .to-note { font-size: 13px; color: var(--muted); margin-top: 32px; max-width: 750px; }
-  .to-faq-open { display: block; margin-top: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; cursor: pointer; }
-  /* The FAQ button looks like the site's other links (css/main.css): amber, dotted underline, solid on hover. */
-  .to-faq-open { color: var(--amber, #8A6400); text-decoration: underline dotted;
-                 text-decoration-color: rgba(138, 100, 0, 0.5); text-underline-offset: 4px;
-                 transition: text-decoration-color 0.2s ease; }
-  .to-faq-open:hover, .to-faq-open:focus-visible {
-    text-decoration-style: solid; text-decoration-color: var(--amber, #8A6400); }
+  @media (min-width: 768px) { .to-chart { height: 300px; } }
 </style>
 
-<div class="to">
-  <a class="to-home" href="{{ '/trialodds/' | relative_url }}">About Trial Odds</a>
+<main class="tol">
+<header class="tol-hero tol-hero-sm">
+  <div class="tol-wrap">
+    <div class="tol-brand"><a href="{{ '/trialodds/' | relative_url }}">Trial Odds</a> <span class="tol-tag">Beta</span></div>
+    <h1>Forecasts</h1>
+  </div>
+</header>
+<div class="tol-wrap to">
   <div id="to-root"></div>
-  {% capture faq %}{% include_relative faq.md %}{% endcapture %}{% include trialodds-faq.html %}
-  <p class="to-note">
-    <b>Beta.</b> The DART model is new and still changing, so forecasts may be revised. Feedback is welcome on X at
-    <a href="https://x.com/{{ site.author.x }}" target="_blank" rel="noopener">@{{ site.author.x }}</a>.<br>
-    For informational purposes only. Not investment advice.
-  </p>
 </div>
+{% capture faq %}{% include_relative faq.md %}{% endcapture %}{% include trialodds-note.html %}
+</main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script id="to-data" type="application/json">{{ site.data.trialodds | jsonify }}</script>
@@ -120,6 +105,8 @@ wide: true
   ["model", "market", "ink", "ink-2", "muted", "grid", "axis", "surface"].forEach(function (k) {
     C[k] = css.getPropertyValue("--" + k).trim();
   });
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.font.size = 13;
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function day(s) { var p = s.split("-"); return MONTHS[+p[1] - 1] + " " + (+p[2]); }
   function longDay(s) { return day(s) + ", " + s.split("-")[0]; }
@@ -312,7 +299,7 @@ wide: true
     return any ? box : null;
   }
 
-  // Everything for one drug: meta line, market buttons, charts, FAQ link. Starts hidden.
+  // Everything for one drug: meta line, market buttons, charts. Starts hidden.
   function buildTopic(t) {
     var panel = el("div", "to-panel");
     panel.hidden = true;
@@ -347,9 +334,9 @@ wide: true
       var sec = el("section", "to-market");
       sec.hidden = true;
       sec.appendChild(el("div", "to-figs",
-        '<span><i class="to-key" style="background:' + C.model + '"></i>' + MODEL + ' <b>' + pct(r.model, true) + "</b>" +
+        '<span><i class="to-key" style="background:' + C.model + '"></i>' + MODEL + ' <b class="to-c-model">' + pct(r.model, true) + "</b>" +
         (r.model_p10 == null ? "" : " (80% range)") + "</span>" +
-        '<span><i class="to-key" style="background:' + C.market + '"></i>Kalshi <b>' + pct(r.kalshi_mid, true) + "</b> (bid–ask band)</span>" +
+        '<span><i class="to-key" style="background:' + C.market + '"></i>Kalshi <b class="to-c-market">' + pct(r.kalshi_mid, true) + "</b> (bid–ask band)</span>" +
         "<span>" + (left > 0 ? left + (left === 1 ? " day" : " days") + " until Kalshi market closes"
                             : "Kalshi market closed " + longDay(r.deadline)) + "</span>"));
       var box = el("div", "to-chart");
@@ -363,12 +350,13 @@ wide: true
       var m = markets[i];
       if (m && !m.drawn) { marketChart(m.box, m.rows, m.outcome); m.drawn = true; }
     }
-    var faqBtn = el("button", "to-faq-open", "Frequently Asked Questions");
-    faqBtn.type = "button";
-    faqBtn.setAttribute("aria-haspopup", "dialog");
-    faqBtn.setAttribute("data-faq-open", "");
-    panel.appendChild(faqBtn);
-    return { t: t, panel: panel, activate: function () { show(cur); } };
+    return {
+      t: t, panel: panel, activate: function () { show(cur); },
+      // Show the market with this YYYY-MM-DD deadline; ignored if there is none.
+      pick: function (deadline) {
+        markets.forEach(function (m, i) { if (m.rows[0].deadline === deadline) show(i); });
+      }
+    };
   }
 
   // Drugs with the most data points (rows across all their markets) come first; ties keep the data file's order.
@@ -430,15 +418,18 @@ wide: true
       if (!quiet && location.hash.slice(1) !== x.t.slug) history.replaceState(null, "", "#" + x.t.slug);
     }
   }
+  // Links are #drug or #drug/YYYY-MM-DD, where the date is a market's deadline (used by the landing page rows).
+  function hashParts() { return decodeURIComponent(location.hash.slice(1)).toLowerCase().split("/"); }
   function fromHash() {
-    var s = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    var s = hashParts()[0];
     for (var i = 0; i < topics.length; i++) if (topics[i].t.slug === s) return i;
     return -1;
   }
   go(Math.max(fromHash(), 0), true);
+  if (fromHash() >= 0) topics[at].pick(hashParts()[1]);
 
   if (many) {
-    window.addEventListener("hashchange", function () { var i = fromHash(); if (i >= 0) go(i); });
+    window.addEventListener("hashchange", function () { var i = fromHash(), d = hashParts()[1]; if (i >= 0) { go(i); topics[i].pick(d); } });
     // Left/right arrow keys, unless the reader is typing or using a form control.
     document.addEventListener("keydown", function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || faq.open) return;

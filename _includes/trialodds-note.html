@@ -1,0 +1,9 @@
+{% comment %}
+  End of both Trial Odds pages: FAQ button, beta note and the FAQ pop-up. The including page first captures
+  trialodds/faq.md into `faq`.
+{% endcomment %}
+<div class="tol-wrap tol-note">
+  <button type="button" data-faq-open aria-haspopup="dialog">Frequently Asked Questions</button>
+  <p>Trial Odds is in beta, so forecasts may be revised. Feedback is welcome on X at <a href="https://x.com/{{ site.author.x }}" target="_blank" rel="noopener">@{{ site.author.x }}</a>. For informational purposes only. Not investment advice.</p>
+</div>
+{% include trialodds-faq.html %}
