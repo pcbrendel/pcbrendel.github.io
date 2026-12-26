@@ -1,0 +1,93 @@
+/* Trial Odds landing page (trialodds/index.html). Charcoal text hero, two method panels, a ledger of latest forecasts. */
+.tol {
+  --bone: #f4f3ee; --dart: #1f4e9c; --wota: #11776a; --market: #d96a10;
+  --t-ink: #1b1b1a; --t-ink-2: #52514e; --rule: #cfcec5;
+  display: block; color: var(--t-ink); font-size: 17px; line-height: 1.55;
+}
+.tol h1, .tol h2, .tol h3, .tol p { margin: 0; }
+.tol p { line-height: inherit; }
+.tol h1, .tol h2, .tol h3 { text-wrap: balance; }
+.tol :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.tol-wrap { max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+#how-it-works, #latest { scroll-margin-top: 56px; }
+
+/* The site's fixed navbar sits on top of the hero, in the same charcoal. */
+.navbar-custom { border-bottom-color: transparent; }
+.tol-hero { background: var(--charcoal); color: var(--bone); padding: 90px 0 56px; }
+.tol-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; margin-bottom: 22px; }
+.tol-tag { font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: 0; padding: 5px 9px; border: 1px solid currentColor;
+           border-radius: 99px; white-space: nowrap; }
+.tol-brand .tol-tag { color: var(--gold); }
+.tol-hero h1 { font-size: clamp(33px, 6vw, 72px); line-height: 1.02; font-weight: 900; letter-spacing: -0.025em; }
+.tol-hero h1 span { display: block; font-weight: 300; letter-spacing: -0.02em; margin-top: 10px; }
+.tol .tol-lead { margin: 24px 0 32px; font-size: 19px; color: #cfcdc4; max-width: 31em; }
+.tol-btn { display: inline-block; background: var(--gold); color: var(--charcoal); font-weight: 700; text-decoration: none;
+           padding: 13px 22px; border-radius: 6px; }
+.tol-btn:hover, .tol-btn:focus { background: #ffd23d; color: var(--charcoal); text-decoration: none; }
+.tol-btn-dark { margin-top: 32px; background: var(--t-ink); color: #fff; }
+.tol-btn-dark:hover, .tol-btn-dark:focus { background: #3a3934; color: #fff; }
+.tol-plain, .tol-plain:hover, .tol-plain:focus { margin-left: 22px; color: var(--bone); text-decoration: underline;
+           text-underline-offset: 5px; text-decoration-color: #77756c; }
+.tol-plain:hover { text-decoration-color: currentColor; }
+
+.tol-methods { padding-top: 84px; padding-bottom: 92px; }
+.tol-methods h2, .tol-live h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; }
+.tol-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 44px; }
+.tol-dart { --c: var(--dart); }
+.tol-wota { --c: var(--wota); }
+.tol-pair article { min-width: 0; border-top: 4px solid var(--c); padding-top: 22px; }
+.tol-name { display: flex; align-items: center; gap: 12px; color: var(--c); font-weight: 900; font-size: 22px; letter-spacing: 0.06em; }
+.tol-full { color: var(--t-ink-2); font-size: 15px; }
+.tol-pair svg { width: 100%; height: auto; display: block; margin: 22px 0 18px; }
+.tol-pair svg text { font: 500 15px var(--font-sans); fill: var(--t-ink-2); }
+.tol-pair svg .tol-big { font-weight: 700; fill: var(--t-ink); }
+.tol-pair h3 { font-size: 26px; font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
+.tol-pair p { max-width: 34em; }
+.tol-pair p + p { margin-top: 10px; color: var(--t-ink-2); }
+.tol-token { animation: tol-spin 14s linear infinite; transform-origin: 240px 150px; }
+@keyframes tol-spin { to { transform: rotate(360deg); } }
+.tol-flow { stroke-dasharray: 3 9; animation: tol-flow 1.6s linear infinite; }
+@keyframes tol-flow { to { stroke-dashoffset: -24; } }
+
+.tol-live { background: var(--bone); padding: 80px 0 88px; }
+.tol-live-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 28px; }
+.tol-key { display: flex; gap: 20px; font-size: 15px; color: var(--t-ink-2); }
+.tol-key i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; }
+.tol-c-dart { background: var(--dart); }
+.tol-c-market { background: var(--market); }
+.tol-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 28px; gap: 36px; align-items: center;
+           padding: 22px 0; border-top: 1px solid var(--rule); }
+.tol-row, .tol-row:hover, .tol-row:focus { color: var(--t-ink); text-decoration: none; }
+.tol-row:last-child { border-bottom: 1px solid var(--rule); }
+.tol-row strong { display: block; font-size: 23px; line-height: 1.25; }
+.tol-row small { display: block; font-size: 15px; line-height: 1.55; color: var(--t-ink-2); }
+.tol-row:hover strong { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.tol-go { width: 10px; height: 10px; border: solid var(--t-ink); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform 0.15s; }
+.tol-row:hover .tol-go { transform: translateX(5px) rotate(-45deg); }
+.tol-scale { position: relative; height: 56px; margin: 0 24px; }
+.tol-scale::before { content: ""; position: absolute; left: 0; right: 0; top: 27px; height: 2px; background: var(--rule); }
+.tol-gap { position: absolute; top: 25px; height: 6px; border-radius: 3px; background: #b5b3a8; }
+.tol-dot { position: absolute; top: 20px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; border: 2px solid var(--bone); }
+.tol-val { position: absolute; transform: translateX(-50%); font-size: 15px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.tol-val-a { top: 0; color: var(--dart); }
+.tol-val-b { top: 42px; color: #a84e05; }
+
+.tol-note { padding-top: 36px; font-size: 15px; color: var(--t-ink-2); }
+.tol-note p { max-width: 46em; }
+.tol-note button { background: none; border: 0; padding: 0; margin-bottom: 12px; color: var(--amber); text-decoration: underline dotted;
+                   text-decoration-color: rgba(138, 100, 0, 0.5); text-underline-offset: 4px; }
+.tol-note button:hover { text-decoration-style: solid; text-decoration-color: var(--amber); }
+
+@media (min-width: 768px) { .tol-hero { padding: 150px 0 96px; } }
+@media (max-width: 860px) {
+  .tol-pair { grid-template-columns: minmax(0, 1fr); }
+  .tol-methods { padding-top: 60px; padding-bottom: 64px; }
+  .tol-live { padding: 60px 0; }
+  .tol-row { grid-template-columns: minmax(0, 1fr) 20px; gap: 14px 12px; }
+  .tol-row .tol-scale { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 480px) {
+  .tol-wrap { padding-left: 18px; padding-right: 18px; }
+  .tol-pair svg text { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .tol-token, .tol-flow { animation: none; } .tol-go { transition: none; } }

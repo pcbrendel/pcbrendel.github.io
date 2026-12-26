@@ -1,0 +1,50 @@
+{% comment %}
+  Trial Odds FAQ pop-up, shared by /trialodds/ and /trialodds/forecasts/. The including page first captures
+  trialodds/faq.md into `faq`. Any element with a data-faq-open attribute opens it.
+{% endcomment %}
+<style>
+  .to-faq { --ink: #1b1b1a; --ink-2: #52514e; --muted: #898781; --grid: #e6e5df; --axis: #c3c2b7; --surface: #ffffff;
+            --model: #1f4e9c; --market: #d96a10; }
+  .to-faq .to-c-model { color: var(--model); }
+  .to-faq .to-c-market { color: var(--market); }
+  .to-faq { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 0; border: 0;
+            border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+  .to-faq::backdrop { background: rgba(27,27,26,0.45); }
+  .to-faq-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+                 padding: 16px 20px; background: var(--surface); border-bottom: 1px solid var(--grid); }
+  .to-faq-head h2 { margin: 0; font-size: 20px; }
+  .to-faq-close { width: 32px; height: 32px; flex: none; padding: 0; border: 1px solid var(--axis); border-radius: 50%;
+                  background: var(--surface); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+  .to-faq-close:hover { border-color: var(--ink-2); background: var(--grid); }
+  .to-faq-body { padding: 4px 20px 20px; font-size: 15px; color: var(--ink-2); }
+  .to-faq-body h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 700; color: var(--ink); }
+  /* Group labels in faq.md (## Trial Odds, ## DART, ...): one group per model, plus general questions. */
+  .to-faq-body h2 { margin: 28px 0 -6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+                    text-transform: uppercase; color: var(--muted); }
+  .to-faq-body h2:first-child { margin-top: 16px; }
+  .to-faq-body p { margin: 0; }
+</style>
+<dialog class="to-faq" id="to-faq" aria-labelledby="to-faq-title">
+  <div class="to-faq-head">
+    <h2 id="to-faq-title">Frequently Asked Questions</h2>
+    <button type="button" class="to-faq-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="to-faq-body">
+    {{ faq | markdownify }}
+  </div>
+</dialog>
+<script>
+(function () {
+  // Closes with the X, Esc, or a click outside the box.
+  var faq = document.getElementById("to-faq");
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-faq-open]")) return;
+    if (faq.showModal) faq.showModal(); else faq.setAttribute("open", "");
+  });
+  faq.querySelector(".to-faq-close").addEventListener("click", function () { faq.close ? faq.close() : faq.removeAttribute("open"); });
+  faq.addEventListener("click", function (e) {
+    var r = faq.getBoundingClientRect();
+    if (e.target === faq && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) faq.close();
+  });
+})();
+</script>

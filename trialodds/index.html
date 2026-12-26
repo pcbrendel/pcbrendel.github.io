@@ -1,489 +1,117 @@
 ---
+layout: base
 title: Trial Odds
-subtitle: DART (Drug Approval Release Timing) forecasts for medication markets on Kalshi
-# Shown in the header; plain `subtitle` stays for meta/og descriptions.
-subtitle-html: '<span class="to-dart">DART</span> <span class="to-dart-expand">(Drug Approval Release Timing)</span> forecasts for medication markets on Kalshi'
-meta-description: DART model forecasts of whether drugs win FDA approval before each Kalshi market's deadline, charted against Kalshi prices.
-badge: Beta
-wide: true
+meta-description: AI agents forecasting clinical trial results and FDA decisions, charted daily against the Kalshi prediction market.
+css: "/css/trialodds-home.css"
 ---
-
-<style>
-  /* Header subtitle: smaller than the theme default (27px) so it sits clearly under the title. */
-  .intro-header .page-heading .page-subheading { font-size: 20px; line-height: 1.35; }
-  .to-dart { font-weight: 800; letter-spacing: 0.08em; color: #1f4e9c; }
-  .to-dart-expand { color: #898781; }
-  .to { --model: #1f4e9c; --market: #d96a10; --ink: #1b1b1a; --ink-2: #52514e; --muted: #898781;
-        --grid: #e6e5df; --axis: #c3c2b7; --surface: #ffffff; color: var(--ink); }
-  .to-c-model { color: var(--model); }
-  .to-c-market { color: var(--market); }
-  .to-nav { display: flex; align-items: center; gap: 12px; margin: 40px 0 8px; }
-  /* Which Trial Odds model the forecasts below come from. */
-  .to-title { position: relative; flex: 0 1 auto; min-width: 0; }
-  .to-topic { margin: 0; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
-  .to-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .to-chev { width: 10px; height: 10px; flex: none; border: solid var(--ink-2); border-width: 0 2px 2px 0;
-             transform: translateY(-3px) rotate(45deg); }
-  /* Invisible native select over the heading: click the drug name to jump to any drug. */
-  .to-title select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
-  .to-title:hover .to-chev { border-color: var(--ink); }
-  .to-title:focus-within .to-topic { outline: 2px solid var(--model); outline-offset: 4px; border-radius: 4px; }
-  .to-pager { display: flex; align-items: center; gap: 10px; flex: none; margin-left: auto; }
-  .to-count { font-size: 14px; color: var(--ink-2); min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; }
-  .to-arrow { width: 36px; height: 36px; padding: 0; border: 1px solid var(--axis); border-radius: 50%;
-              background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
-  .to-arrow::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; }
-  .to-prev::before { transform: translateX(2px) rotate(135deg); }
-  .to-next::before { transform: translateX(-2px) rotate(-45deg); }
-  .to-arrow:hover:not(:disabled) { border-color: var(--ink-2); background: var(--grid); }
-  .to-arrow:disabled { opacity: 0.35; cursor: default; }
-  /* Phones: smaller heading and arrows so the name and the pager share one line. */
-  @media (max-width: 480px) {
-    .to-nav { gap: 8px; }
-    .to-topic { font-size: 22px; gap: 6px; }
-    .to-name-tail { display: none; }
-    .to-chev { width: 8px; height: 8px; }
-    .to-pager { gap: 4px; }
-    .to-count { font-size: 13px; min-width: 2.8em; }
-    .to-arrow { width: 32px; height: 32px; }
-  }
-  .to-panel.from-r { animation: to-in-r 0.22s ease-out; }
-  .to-panel.from-l { animation: to-in-l 0.22s ease-out; }
-  @keyframes to-in-r { from { opacity: 0; transform: translateX(24px); } }
-  @keyframes to-in-l { from { opacity: 0; transform: translateX(-24px); } }
-  @media (prefers-reduced-motion: reduce) { .to-panel.from-r, .to-panel.from-l { animation: none; } }
-  .to-meta { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
-  /* Drug background (from _data/trialodds_background.yml): facts, summary, then a closed disclosure. */
-  .to-bg { margin: -8px 0 20px; max-width: 750px; }
-  .to-facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; font-size: 14px; color: var(--ink-2); }
-  .to-facts div { display: flex; gap: 6px; }
-  .to-facts dt { font-weight: 400; color: var(--muted); }
-  .to-facts dd { margin: 0; font-weight: 600; color: var(--ink); }
-  .to-bg-sum { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
-  .to-bg details { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
-  .to-bg summary { width: max-content; cursor: pointer; color: var(--amber, #8A6400); text-decoration: underline dotted;
-                   text-decoration-color: rgba(138, 100, 0, 0.5); text-underline-offset: 4px; }
-  .to-bg summary:hover, .to-bg summary:focus-visible { text-decoration-style: solid; text-decoration-color: var(--amber, #8A6400); }
-  .to-bg details[open] summary { margin-bottom: 8px; }
-  .to-tl { list-style: none; margin: 0 0 8px; padding: 0 0 0 12px; border-left: 2px solid var(--grid); }
-  .to-tl li { margin: 0 0 4px; }
-  .to-tl time { display: inline-block; min-width: 7.5em; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .to-src { margin: 0 0 4px; }
-  .to-rev { margin: 0; font-size: 13px; color: var(--muted); }
-  .to-market { margin: 0 0 32px; }
-  .to-picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-  .to-pick { font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); padding: 5px 12px;
-             border: 1px solid var(--axis); border-radius: 999px; background: var(--surface); cursor: pointer; }
-  .to-pick:hover { border-color: var(--ink-2); }
-  .to-pick[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
-  .to-figs { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--ink-2); margin: 0 0 10px; }
-  .to-figs b { color: var(--ink); font-weight: 700; }
-  .to-key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
-  .to-chart { position: relative; height: 260px; }
-  .to-note { font-size: 13px; color: var(--muted); margin-top: 32px; max-width: 750px; }
-  .to-faq-open { display: block; margin-top: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; cursor: pointer; }
-  /* The FAQ button looks like the site's other links (css/main.css): amber, dotted underline, solid on hover. */
-  .to-faq-open { color: var(--amber, #8A6400); text-decoration: underline dotted;
-                 text-decoration-color: rgba(138, 100, 0, 0.5); text-underline-offset: 4px;
-                 transition: text-decoration-color 0.2s ease; }
-  .to-faq-open:hover, .to-faq-open:focus-visible {
-    text-decoration-style: solid; text-decoration-color: var(--amber, #8A6400); }
-  .to-faq { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 0; border: 0;
-            border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
-  .to-faq::backdrop { background: rgba(27,27,26,0.45); }
-  .to-faq-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-                 padding: 16px 20px; background: var(--surface); border-bottom: 1px solid var(--grid); }
-  .to-faq-head h2 { margin: 0; font-size: 20px; }
-  .to-faq-close { width: 32px; height: 32px; flex: none; padding: 0; border: 1px solid var(--axis); border-radius: 50%;
-                  background: var(--surface); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
-  .to-faq-close:hover { border-color: var(--ink-2); background: var(--grid); }
-  .to-faq-body { padding: 4px 20px 20px; font-size: 15px; color: var(--ink-2); }
-  .to-faq-body h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 700; color: var(--ink); }
-  /* Group labels in faq.md (## Trial Odds, ## DART, ...): one group per model, plus general questions. */
-  .to-faq-body h2 { margin: 28px 0 -6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
-                    text-transform: uppercase; color: var(--muted); }
-  .to-faq-body h2:first-child { margin-top: 16px; }
-  .to-faq-body p { margin: 0; }
-</style>
-
-<div class="to">
-  <div id="to-root"></div>
-  <dialog class="to-faq" id="to-faq" aria-labelledby="to-faq-title">
-    <div class="to-faq-head">
-      <h2 id="to-faq-title">Frequently Asked Questions</h2>
-      <button type="button" class="to-faq-close" aria-label="Close">&times;</button>
-    </div>
-    <div class="to-faq-body">
-      {% capture faq %}{% include_relative faq.md %}{% endcapture %}{{ faq | markdownify }}
-    </div>
-  </dialog>
-  <p class="to-note">
-    <b>Beta.</b> The DART model is new and still changing, so forecasts may be revised. Feedback is welcome on X at
-    <a href="https://x.com/{{ site.author.x }}" target="_blank" rel="noopener">@{{ site.author.x }}</a>.<br>
-    For informational purposes only. Not investment advice.
-  </p>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script id="to-data" type="application/json">{{ site.data.trialodds | jsonify }}</script>
-<script id="to-bg" type="application/json">{{ site.data.trialodds_background | jsonify }}</script>
 <script>
-(function () {
-  var data = JSON.parse(document.getElementById("to-data").textContent);
-  var bgData = JSON.parse(document.getElementById("to-bg").textContent) || {};
-  if (typeof bgData !== "object") bgData = {};
-  var MODEL = "DART";   // name of the model whose forecasts this page shows
-  var css = getComputedStyle(document.querySelector(".to"));
-  var C = {};
-  ["model", "market", "ink", "ink-2", "muted", "grid", "axis", "surface"].forEach(function (k) {
-    C[k] = css.getPropertyValue("--" + k).trim();
-  });
-  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  function day(s) { var p = s.split("-"); return MONTHS[+p[1] - 1] + " " + (+p[2]); }
-  function longDay(s) { return day(s) + ", " + s.split("-")[0]; }
-  // small = this chart's values stay under 10%, so its axis and ranges need a decimal; point values always get one.
-  function pct(v, small) { return v == null ? "–" : (v * 100).toFixed(small ? 1 : 0) + "%"; }
-  function alpha(hex, a) {
-    var n = parseInt(hex.slice(1), 16);
-    return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
-  }
-  // Whole days from today (local) to a YYYY-MM-DD date.
-  function daysUntil(s) {
-    var p = s.split("-"), now = new Date();
-    var end = new Date(+p[0], +p[1] - 1, +p[2]), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    return Math.round((end - today) / 864e5);
-  }
-  // Dates as whole-day numbers (days since 1970-01-01, UTC), so the x-axis spaces points by real time.
-  function dayNum(s) { var p = s.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; }
-  function fromDayNum(n) { return new Date(n * 864e5); }
-
-  // Date ticks that fit the span: every 1/2/3/7/14 days for short histories, else the 1st of every
-  // 1/2/3/6/12 months. Aims for one label per ~65px.
-  function dateTicks(min, max, width) {
-    var room = Math.max(2, Math.floor(width / 65)), out = [], i, n;
-    var daySteps = [1, 2, 3, 7, 14];
-    for (i = 0; i < daySteps.length; i++) {
-      if ((max - min) / daySteps[i] + 1 <= room) {
-        for (n = min; n <= max; n += daySteps[i]) out.push({ value: n, unit: "day" });
-        return out;
-      }
-    }
-    var a = fromDayNum(min), monthSteps = [1, 2, 3, 6, 12];
-    for (i = 0; i < monthSteps.length; i++) {
-      var step = monthSteps[i], y = a.getUTCFullYear(), m = a.getUTCMonth();   // m is 0-based
-      while (m % step) m++;
-      out = [];
-      for (;; m += step) {
-        n = Date.UTC(y, m, 1) / 864e5;   // Date.UTC rolls month 12 over into the next year
-        if (n > max) break;
-        if (n >= min) out.push({ value: n, unit: "month" });
-      }
-      if (out.length <= room || i === monthSteps.length - 1) return out;
-    }
-  }
-  // "Oct 23" or "Nov"; adds the year on the first tick of each new year, and on the
-  // first tick when the chart spans more than one year.
-  function tickLabel(value, index, ticks) {
-    var d = fromDayNum(value), t = ticks[index];
-    var y = d.getUTCFullYear();
-    var yearOf = function (k) { return fromDayNum(ticks[k].value).getUTCFullYear(); };
-    var showYear = index > 0 ? yearOf(index - 1) !== y : yearOf(ticks.length - 1) !== y;
-    var label = MONTHS[d.getUTCMonth()] + (t && t.unit === "day" ? " " + d.getUTCDate() : "");
-    return showYear ? label + (t && t.unit === "day" ? ", " : " ") + y : label;
-  }
-
-  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
-
-  // Dashed guide line under the pointer while hovering.
-  var hoverLine = {
-    id: "hoverLine",
-    afterDatasetsDraw: function (chart) {
-      var active = chart.tooltip && chart.tooltip.getActiveElements();
-      if (!active || !active.length) return;
-      var px = active[0].element.x, area = chart.chartArea;
-      var ctx = chart.ctx;
-      ctx.save();
-      ctx.strokeStyle = C["ink-2"]; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
-      ctx.beginPath(); ctx.moveTo(px, area.top); ctx.lineTo(px, area.bottom); ctx.stroke();
-      ctx.restore();
-    }
-  };
-
-  function marketChart(box, rows, outcome) {
-    var small = rows.every(function (r) { return Math.max(r.model_p90 || 0, r.kalshi_ask) < 0.1; });
-    var xs = rows.map(function (r) { return dayNum(r.as_of); });
-    // A one-day history gets a day of room on each side so the axis isn't zero-width.
-    var xMin = xs[0], xMax = xs[xs.length - 1];
-    if (xMax === xMin) { xMin -= 1; xMax += 1; }
-    var col = function (k) { return rows.map(function (r, i) { return { x: xs[i], y: r[k] }; }); };
-    var hidden = { pointRadius: 0, pointHoverRadius: 0, pointHitRadius: 0, borderWidth: 0 };
-    var last = rows.length - 1;
-    var endDot = function (color) {
-      return { pointRadius: rows.map(function (_, i) { return i === last ? 4.5 : 0; }), pointBackgroundColor: color,
-               pointBorderColor: C.surface, pointBorderWidth: 2, pointHoverRadius: 5, pointHitRadius: 12 };
-    };
-    var canvas = el("canvas"), now = rows[last];
-    canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", MODEL + " " + pct(now.model, true) + " vs. Kalshi " + pct(now.kalshi_mid, true) +
-      " for approval " + outcome.charAt(0).toLowerCase() + outcome.slice(1) + ", as of " + longDay(now.as_of) + ".");
-    box.appendChild(canvas);
-    new Chart(canvas, {
-      type: "line",
-      data: { datasets: [
-        Object.assign({ label: "p10", data: col("model_p10"), fill: false, spanGaps: false }, hidden),
-        Object.assign({ label: "p90", data: col("model_p90"), fill: "-1", backgroundColor: alpha(C.model, 0.12), spanGaps: false }, hidden),
-        Object.assign({ label: "bid", data: col("kalshi_bid"), fill: false }, hidden),
-        Object.assign({ label: "ask", data: col("kalshi_ask"), fill: "-1", backgroundColor: alpha(C.market, 0.18) }, hidden),
-        Object.assign({ label: "Kalshi", data: col("kalshi_mid"), borderColor: C.market, borderWidth: 2, fill: false }, endDot(C.market)),
-        Object.assign({ label: MODEL, data: col("model"), borderColor: C.model, borderWidth: 2, fill: false }, endDot(C.model))
-      ] },
-      options: {
-        maintainAspectRatio: false, animation: false,
-        interaction: { mode: "index", intersect: false, axis: "x" },
-        layout: { padding: { top: 8, right: 28 } },
-        scales: {
-          x: { type: "linear", min: xMin, max: xMax, grid: { display: false }, border: { color: C.axis },
-               afterBuildTicks: function (axis) { axis.ticks = dateTicks(xMin, xMax, axis.chart.width); },
-               ticks: { color: C["ink-2"], maxRotation: 0, autoSkipPadding: 16, callback: tickLabel } },
-          y: { beginAtZero: true, grid: { color: C.grid }, border: { display: false },
-               ticks: { color: C["ink-2"], maxTicksLimit: 6, callback: function (v) { return pct(v, small); } } }
-        },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            filter: function (item) { return item.dataset.label === MODEL; },
-            backgroundColor: C.surface, borderColor: C.axis, borderWidth: 1, titleColor: C.ink, bodyColor: C["ink-2"],
-            padding: 10, displayColors: false,
-            callbacks: {
-              title: function (items) { return longDay(rows[items[0].dataIndex].as_of); },
-              label: function (item) {
-                var r = rows[item.dataIndex], s = small;
-                var range = r.model_p10 == null ? "" : " (80% range " + pct(r.model_p10, s) + "–" + pct(r.model_p90, s) + ")";
-                return [MODEL + " " + pct(r.model, true) + range,
-                        "Kalshi " + pct(r.kalshi_mid, true) + " (bid " + pct(r.kalshi_bid, true) + ", ask " + pct(r.kalshi_ask, true) + ")"];
-              }
-            }
-          }
-        }
-      },
-      plugins: [hoverLine]
-    });
-  }
-
-  var root = document.getElementById("to-root");
-
-  // FAQ pop-up (content comes from faq.md). Closes with ×, Esc, or a click outside the box.
-  var faq = document.getElementById("to-faq");
-  function openFaq() { if (faq.showModal) faq.showModal(); else faq.setAttribute("open", ""); }
-  faq.querySelector(".to-faq-close").addEventListener("click", function () { faq.close ? faq.close() : faq.removeAttribute("open"); });
-  faq.addEventListener("click", function (e) {
-    var r = faq.getBoundingClientRect();
-    if (e.target === faq && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) faq.close();
-  });
-
-  // Hand-written drug background: a fact strip, a short summary, and a closed "Background & timeline"
-  // disclosure with dated events, sources and the review date. Returns null when there is nothing to show.
-  // Text goes in with textContent, since it is written by hand rather than generated.
-  function text(tag, cls, s) { var e = el(tag, cls); e.textContent = s; return e; }
-  function isoDate(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : null; }
-  function background(b) {
-    if (!b || typeof b !== "object") return null;
-    var box = el("div", "to-bg"), any = false;
-    var facts = [["Indication", b.indication], ["Sponsor", b.sponsor], ["Status", b.status],
-                 ["FDA decision date", isoDate(b.decision_date) && longDay(isoDate(b.decision_date))]]
-      .filter(function (f) { return f[1]; });
-    if (facts.length) {
-      var dl = el("dl", "to-facts");
-      facts.forEach(function (f) {
-        var d = el("div"); d.appendChild(text("dt", null, f[0] + ":")); d.appendChild(text("dd", null, String(f[1])));
-        dl.appendChild(d);
-      });
-      box.appendChild(dl); any = true;
-    }
-    if (b.summary) { box.appendChild(text("p", "to-bg-sum", b.summary)); any = true; }
-    var tl = (b.timeline || []).filter(function (x) { return x && x.event; });
-    var src = (b.sources || []).filter(function (x) { return x && /^https?:\/\//.test(x.url || ""); });
-    var rev = isoDate(b.reviewed);
-    if (tl.length || src.length) {
-      var det = el("details");
-      det.appendChild(text("summary", null, tl.length ? "Background & timeline" : "Sources"));
-      if (tl.length) {
-        var ol = el("ol", "to-tl");
-        tl.forEach(function (x) {
-          var li = el("li"), d = isoDate(x.date);
-          if (d) { var tm = text("time", null, longDay(d)); tm.dateTime = d; li.appendChild(tm); }
-          li.appendChild(document.createTextNode(x.event));
-          ol.appendChild(li);
-        });
-        det.appendChild(ol);
-      }
-      if (src.length) {
-        var p = el("p", "to-src");
-        p.appendChild(document.createTextNode("Sources: "));
-        src.forEach(function (x, i) {
-          if (i) p.appendChild(document.createTextNode(" · "));
-          var a = text("a", null, (x.label || x.url) + " ↗");
-          a.href = x.url; a.target = "_blank"; a.rel = "noopener";
-          p.appendChild(a);
-        });
-        det.appendChild(p);
-      }
-      if (rev) det.appendChild(text("p", "to-rev", "Last reviewed " + longDay(rev)));
-      box.appendChild(det); any = true;
-    } else if (rev && any) {
-      box.appendChild(text("p", "to-rev", "Last reviewed " + longDay(rev)));
-    }
-    return any ? box : null;
-  }
-
-  // Everything for one drug: meta line, market buttons, charts, FAQ link. Starts hidden.
-  function buildTopic(t) {
-    var panel = el("div", "to-panel");
-    panel.hidden = true;
-    panel.appendChild(el("p", "to-meta", "Data through " + longDay(t.updated) +
-      (t.kalshi_url ? ' · <a href="' + t.kalshi_url + '" target="_blank" rel="noopener">Kalshi market ↗</a>' : "")));
-    var bg = background(bgData[t.slug]);
-    if (bg) panel.appendChild(bg);
-    var outcomes = [];
-    t.rows.forEach(function (r) { if (outcomes.indexOf(r.outcome) < 0) outcomes.push(r.outcome); });
-    // Button label for a market. Kalshi names most markets by date ("Before Jan 1, 2027"); ones it names
-    // otherwise (e.g. "a full approval or an accelerated approval") get the same form from their deadline.
-    function label(o) {
-      if (/^before /i.test(o)) return o;
-      var r = t.rows.filter(function (x) { return x.outcome === o; })[0];
-      return "Before " + longDay(r.deadline);
-    }
-    // One market at a time, picked with buttons. A chart is drawn the first time its market is shown,
-    // since Chart.js can't size a canvas inside a hidden element.
-    var picks = el("div", "to-picks");
-    picks.setAttribute("role", "group");
-    picks.setAttribute("aria-label", t.drug + " market");
-    panel.appendChild(picks);
-    var cur = 0;
-    var markets = outcomes.map(function (o, i) {
-      var rows = t.rows.filter(function (r) { return r.outcome === o; });
-      var r = rows[rows.length - 1];
-      var btn = el("button", "to-pick", label(o));
-      btn.type = "button";
-      btn.addEventListener("click", function () { show(i); });
-      picks.appendChild(btn);
-      var left = daysUntil(r.deadline);
-      var sec = el("section", "to-market");
-      sec.hidden = true;
-      sec.appendChild(el("div", "to-figs",
-        '<span><i class="to-key" style="background:' + C.model + '"></i>' + MODEL + ' <b>' + pct(r.model, true) + "</b>" +
-        (r.model_p10 == null ? "" : " (80% range)") + "</span>" +
-        '<span><i class="to-key" style="background:' + C.market + '"></i>Kalshi <b>' + pct(r.kalshi_mid, true) + "</b> (bid–ask band)</span>" +
-        "<span>" + (left > 0 ? left + (left === 1 ? " day" : " days") + " until Kalshi market closes"
-                            : "Kalshi market closed " + longDay(r.deadline)) + "</span>"));
-      var box = el("div", "to-chart");
-      sec.appendChild(box);
-      panel.appendChild(sec);
-      return { btn: btn, sec: sec, box: box, rows: rows, outcome: label(o), drawn: false };
-    });
-    function show(i) {
-      cur = i;
-      markets.forEach(function (m, j) { m.sec.hidden = j !== i; m.btn.setAttribute("aria-pressed", j === i); });
-      var m = markets[i];
-      if (m && !m.drawn) { marketChart(m.box, m.rows, m.outcome); m.drawn = true; }
-    }
-    var faqBtn = el("button", "to-faq-open", "Frequently Asked Questions");
-    faqBtn.type = "button";
-    faqBtn.setAttribute("aria-haspopup", "dialog");
-    faqBtn.addEventListener("click", openFaq);
-    panel.appendChild(faqBtn);
-    return { t: t, panel: panel, activate: function () { show(cur); } };
-  }
-
-  // Drugs with the most data points (rows across all their markets) come first; ties keep the data file's order.
-  var topics = data.topics.map(function (t, i) { return { t: t, i: i }; })
-    .sort(function (a, b) { return b.t.rows.length - a.t.rows.length || a.i - b.i; })
-    .map(function (x) { return buildTopic(x.t); });
-  if (!topics.length) return;
-  var many = topics.length > 1;
-
-  // Header: drug name (doubles as a jump-to dropdown) on the left, ‹ n / N › on the right.
-  var nav = el("div", "to-nav");
-  var title = el("div", "to-title");
-  var h2 = el("h2", "to-topic");
-  var name = el("span", "to-name");
-  h2.appendChild(name);
-  title.appendChild(h2);
-  nav.appendChild(title);
-  var select, prev, next, count;
-  if (many) {
-    h2.appendChild(el("i", "to-chev"));
-    select = el("select");
-    select.setAttribute("aria-label", "Choose a drug");
-    topics.forEach(function (x, i) { var o = el("option", null, x.t.drug); o.value = i; select.appendChild(o); });
-    select.addEventListener("change", function () { go(+select.value); });
-    title.appendChild(select);
-    var pager = el("div", "to-pager");
-    prev = el("button", "to-arrow to-prev"); prev.type = "button";
-    next = el("button", "to-arrow to-next"); next.type = "button";
-    count = el("span", "to-count");
-    count.setAttribute("aria-live", "polite");
-    prev.addEventListener("click", function () { go(at - 1); });
-    next.addEventListener("click", function () { go(at + 1); });
-    pager.appendChild(prev); pager.appendChild(count); pager.appendChild(next);
-    nav.appendChild(pager);
-  }
-  root.appendChild(nav);
-  topics.forEach(function (x) { root.appendChild(x.panel); });
-
-  var at = -1;
-  function go(i, quiet) {
-    if (i < 0 || i >= topics.length || i === at) return;
-    var dir = at < 0 ? "" : (i > at ? "from-r" : "from-l");
-    topics.forEach(function (x, j) { x.panel.hidden = j !== i; x.panel.classList.remove("from-r", "from-l"); });
-    var x = topics[i];
-    if (dir && !quiet) { void x.panel.offsetWidth; x.panel.classList.add(dir); }
-    at = i;
-    x.activate();
-    name.textContent = x.t.drug;
-    name.appendChild(el("span", "to-name-tail", " approval"));
-    if (many) {
-      select.value = i;
-      count.textContent = (i + 1) + " / " + topics.length;
-      prev.disabled = i === 0;
-      next.disabled = i === topics.length - 1;
-      prev.setAttribute("aria-label", i > 0 ? "Previous: " + topics[i - 1].t.drug : "Previous");
-      next.setAttribute("aria-label", i < topics.length - 1 ? "Next: " + topics[i + 1].t.drug : "Next");
-      prev.title = prev.getAttribute("aria-label");
-      next.title = next.getAttribute("aria-label");
-      if (!quiet && location.hash.slice(1) !== x.t.slug) history.replaceState(null, "", "#" + x.t.slug);
-    }
-  }
-  function fromHash() {
-    var s = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-    for (var i = 0; i < topics.length; i++) if (topics[i].t.slug === s) return i;
-    return -1;
-  }
-  go(Math.max(fromHash(), 0), true);
-
-  if (many) {
-    window.addEventListener("hashchange", function () { var i = fromHash(); if (i >= 0) go(i); });
-    // Left/right arrow keys, unless the reader is typing or using a form control.
-    document.addEventListener("keydown", function (e) {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || faq.open) return;
-      var tag = (e.target.tagName || "").toLowerCase();
-      if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
-      if (e.key === "ArrowLeft") go(at - 1);
-      else if (e.key === "ArrowRight") go(at + 1);
-    });
-    // Horizontal swipe on touch screens. Swipes that start on a chart are left alone,
-    // since dragging there scrubs the tooltip.
-    var sx = null, sy = 0;
-    root.addEventListener("touchstart", function (e) {
-      sx = e.target.tagName === "CANVAS" || e.touches.length > 1 ? null : e.touches[0].clientX;
-      sy = e.touches[0].clientY;
-    }, { passive: true });
-    root.addEventListener("touchend", function (e) {
-      if (sx == null) return;
-      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      sx = null;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(at + (dx < 0 ? 1 : -1));
-    }, { passive: true });
-  }
-})();
+  // The charts used to live here, so links like /trialodds/#retatrutide move on to the forecasts page.
+  if (location.hash.length > 1 && ["#how-it-works", "#latest"].indexOf(location.hash) < 0)
+    location.replace("{{ '/trialodds/forecasts/' | relative_url }}" + location.hash);
 </script>
+{% assign forecasts_url = '/trialodds/forecasts/' | relative_url %}
+<main class="tol">
+<header class="tol-hero">
+  <div class="tol-wrap">
+    <div class="tol-brand">Trial Odds <span class="tol-tag">Beta</span></div>
+    <h1>Will the trial succeed? <br>Will the FDA approve? <span>Our agents are on it.</span></h1>
+    <p class="tol-lead">Trial Odds uses teams of AI agents to forecast clinical trial results and FDA decisions. We're starting with drug approvals, charted every day against prices on the Kalshi prediction market.</p>
+    <a class="tol-btn" href="#latest">See the forecasts</a><a class="tol-plain" href="#how-it-works">How it works</a>
+  </div>
+</header>
+
+<section class="tol-wrap tol-methods" id="how-it-works">
+  <h2>Two ways to forecast with agents</h2>
+  <div class="tol-pair">
+    <article class="tol-dart">
+      <div class="tol-name">DART</div>
+      <div class="tol-full">Drug Approval Release Timing</div>
+      <svg viewBox="0 0 480 300" role="img" aria-label="A loop of five steps around one model: scan the news, propose a change, review it, build it, review it again">
+        <circle cx="240" cy="150" r="105" fill="none" stroke="#1f4e9c" stroke-opacity=".3" stroke-width="2"/>
+        <path d="M186 172 C214 172 218 112 240 112 S266 172 294 172 Z" fill="#1f4e9c" fill-opacity=".14" stroke="#1f4e9c" stroke-width="2.5"/>
+        <text class="tol-big" x="240" y="196" text-anchor="middle">One model</text>
+        <g fill="#fff" stroke="#1f4e9c" stroke-width="2.5"><circle cx="240" cy="45" r="9"/><circle cx="340" cy="118" r="9"/><circle cx="302" cy="235" r="9"/><circle cx="178" cy="235" r="9"/><circle cx="140" cy="118" r="9"/></g>
+        <circle class="tol-token" cx="240" cy="45" r="6" fill="#1f4e9c"/>
+        <text x="240" y="24" text-anchor="middle">Scan the news</text>
+        <text x="358" y="112"><tspan x="358">Propose</tspan><tspan x="358" dy="19">a change</tspan></text>
+        <text x="312" y="264" text-anchor="middle">Review it</text>
+        <text x="168" y="264" text-anchor="middle">Build it</text>
+        <text x="122" y="112" text-anchor="end"><tspan x="122">Review it</tspan><tspan x="122" dy="19">again</tspan></text>
+      </svg>
+      <h3>Many agents, one model</h3>
+      <p>DART forecasts FDA approvals. Each drug gets a single simulation of its path to a decision, and agents keep improving it: one proposes a change, another challenges it, and only changes that pass review go in.</p>
+      <p>Every input rests on comparable cases or a clearly labeled judgment. Market prices are never an input.</p>
+    </article>
+    <article class="tol-wota">
+      <div class="tol-name">WOTA <span class="tol-tag">In development</span></div>
+      <div class="tol-full">Wisdom of the Agents</div>
+      <svg viewBox="0 0 480 300" role="img" aria-label="Agents with different information and different AI models each make a forecast, and the forecasts combine into one">
+        {% assign ys = "29,84,139,194,249" | split: "," %}
+        <g fill="none" stroke="#11776a" stroke-width="2">
+          {% for y in ys %}{% assign y2 = y | plus: 22 %}{% capture a %}M172 {{ y }} C290 {{ y }} 310 150 400 150{% endcapture %}{% capture b %}M196 {{ y2 }} C290 {{ y2 }} 310 150 400 150{% endcapture %}
+          <path opacity=".3" d="{{ a }}"/><path class="tol-flow" d="{{ a }}"/><path opacity=".3" d="{{ b }}"/><path class="tol-flow" d="{{ b }}"/>{% endfor %}
+        </g>
+        <g fill="#11776a">
+          {% for y in ys %}<circle cx="172" cy="{{ y }}" r="7"/><circle cx="196" cy="{{ y | plus: 22 }}" r="7"/>{% endfor %}
+          <circle cx="400" cy="150" r="17"/>
+        </g>
+        <text class="tol-big" x="400" y="192" text-anchor="middle">One forecast</text>
+        <text y="108"><tspan x="0">Different</tspan><tspan x="0" dy="19">information</tspan></text>
+        <text y="178"><tspan x="0">Different</tspan><tspan x="0" dy="19">AI models</tspan></text>
+      </svg>
+      <h3>Many agents, many forecasts</h3>
+      <p>WOTA is built for any question, from a trial's primary endpoint to an FDA decision. A panel of agents answers independently. Each sees a different slice of the information, and the panel spans several AI model families.</p>
+      <p>No agent sees market prices or DART's numbers. Their answers will be combined into one forecast.</p>
+    </article>
+  </div>
+</section>
+
+{% comment %}
+  One row per drug, from the daily _data/trialodds.json: its first market whose deadline is at least 30 days after the
+  latest forecast, or its last market if none is that far off.
+{% endcomment %}
+<section class="tol-live" id="latest">
+  <div class="tol-wrap">
+    <div class="tol-live-head">
+      <h2>Latest forecasts</h2>
+      <div class="tol-key"><span><i class="tol-c-dart"></i>DART</span><span><i class="tol-c-market"></i>Kalshi</span></div>
+    </div>
+    <div>
+    {% for t in site.data.trialodds.topics %}
+      {% assign soon = t.updated | date: "%s" | plus: 2592000 %}
+      {% assign pick = nil %}
+      {% assign rows = t.rows | where: "as_of", t.updated | sort: "deadline" %}
+      {% for r in rows %}
+        {% assign due = r.deadline | date: "%s" | plus: 0 %}
+        {% if due >= soon %}{% assign pick = r %}{% break %}{% endif %}
+      {% endfor %}
+      {% unless pick %}{% assign pick = rows | last %}{% endunless %}
+      {% if pick and pick.model and pick.kalshi_mid %}
+      {% assign a = pick.model | times: 100.0 | round: 1 %}
+      {% assign b = pick.kalshi_mid | times: 100.0 | round: 1 %}
+      {% assign a_txt = a | round | append: "%" %}{% if a < 0.5 %}{% assign a_txt = "<1%" %}{% endif %}
+      {% assign b_txt = b | round | append: "%" %}{% if b < 0.5 %}{% assign b_txt = "<1%" %}{% endif %}
+      {% if a < b %}{% assign left = a %}{% assign width = b | minus: a %}{% else %}{% assign left = b %}{% assign width = a | minus: b %}{% endif %}
+      {% assign bg = site.data.trialodds_background[t.slug] %}
+      <a class="tol-row" href="{{ forecasts_url }}#{{ t.slug }}">
+        <span><strong>{{ t.drug }}</strong>{% if bg.indication %}<small>{{ bg.indication }}</small>{% endif %}<small>FDA approval before {{ pick.deadline | date: "%b %-d, %Y" }}</small></span>
+        <span class="tol-scale" role="img" aria-label="DART {{ a_txt | escape }}, Kalshi {{ b_txt | escape }}">
+          <i class="tol-gap" style="left:{{ left }}%;width:{{ width }}%"></i>
+          <i class="tol-dot tol-c-market" style="left:{{ b }}%"></i><i class="tol-dot tol-c-dart" style="left:{{ a }}%"></i>
+          <span class="tol-val tol-val-a" style="left:{{ a }}%">{{ a_txt | escape }}</span><span class="tol-val tol-val-b" style="left:{{ b }}%">{{ b_txt | escape }}</span>
+        </span>
+        <i class="tol-go"></i>
+      </a>
+      {% endif %}
+    {% endfor %}
+    </div>
+    <a class="tol-btn tol-btn-dark" href="{{ forecasts_url }}">Explore every market</a>
+  </div>
+</section>
+
+<div class="tol-wrap tol-note">
+  <button type="button" data-faq-open aria-haspopup="dialog">Frequently Asked Questions</button>
+  <p>Trial Odds is in beta, so forecasts may be revised. Feedback is welcome on X at <a href="https://x.com/{{ site.author.x }}" target="_blank" rel="noopener">@{{ site.author.x }}</a>. For informational purposes only. Not investment advice.</p>
+</div>
+{% capture faq %}{% include_relative faq.md %}{% endcapture %}{% include trialodds-faq.html %}
+</main>
