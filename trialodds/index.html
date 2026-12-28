@@ -26,21 +26,20 @@ css: "/css/trialodds.css"
     <article class="tol-dart">
       <div class="tol-name">DART</div>
       <div class="tol-full">Drug Approval Release Timing</div>
-      <svg viewBox="0 0 480 300" role="img" aria-label="A loop of five steps around one model: scan the news, propose a change, review it, build it, review it again">
+      <svg viewBox="0 0 480 300" role="img" aria-label="A loop of five steps around one model: gather evidence, propose a change, challenge it, build and test, update the model">
         <circle cx="240" cy="150" r="105" fill="none" stroke="#1f4e9c" stroke-opacity=".3" stroke-width="2"/>
         <path d="M186 172 C214 172 218 112 240 112 S266 172 294 172 Z" fill="#1f4e9c" fill-opacity=".14" stroke="#1f4e9c" stroke-width="2.5"/>
         <text class="tol-big" x="240" y="196" text-anchor="middle">One model</text>
         <g fill="#fff" stroke="#1f4e9c" stroke-width="2.5"><circle cx="240" cy="45" r="9"/><circle cx="340" cy="118" r="9"/><circle cx="302" cy="235" r="9"/><circle cx="178" cy="235" r="9"/><circle cx="140" cy="118" r="9"/></g>
         <circle class="tol-token" cx="240" cy="45" r="6" fill="#1f4e9c"/>
-        <text x="240" y="24" text-anchor="middle">Scan the news</text>
+        <text x="240" y="24" text-anchor="middle">Gather evidence</text>
         <text x="358" y="112"><tspan x="358">Propose</tspan><tspan x="358" dy="19">a change</tspan></text>
-        <text x="312" y="264" text-anchor="middle">Review it</text>
-        <text x="168" y="264" text-anchor="middle">Build it</text>
-        <text x="122" y="112" text-anchor="end"><tspan x="122">Review it</tspan><tspan x="122" dy="19">again</tspan></text>
+        <text x="332" y="264" text-anchor="middle">Challenge it</text>
+        <text x="148" y="264" text-anchor="middle">Build and test</text>
+        <text x="122" y="112" text-anchor="end"><tspan x="122">Update</tspan><tspan x="122" dy="19">the model</tspan></text>
       </svg>
       <h3>Many agents, one model</h3>
-      <p>DART forecasts FDA approvals. Each drug gets a single simulation of its path to a decision, and agents keep improving it: one proposes a change, another challenges it, and only changes that pass review go in.</p>
-      <p>Every input rests on comparable cases or a clearly labeled judgment. Market prices are never an input.</p>
+      <p>DART forecasts FDA approvals. Each drug gets a single simulation of its path to a decision, and agents keep improving it: one proposes a change, another challenges it, and only changes that pass a second review go in.</p>
     </article>
     <article class="tol-wota">
       <div class="tol-name">WOTA <span class="tol-tag">In development</span></div>
@@ -60,8 +59,7 @@ css: "/css/trialodds.css"
         <text y="178"><tspan x="0">Different</tspan><tspan x="0" dy="19">AI models</tspan></text>
       </svg>
       <h3>Many agents, many forecasts</h3>
-      <p>WOTA is built for any question, from a trial's primary endpoint to an FDA decision. A panel of agents answers independently. Each sees a different slice of the information, and the panel spans several AI model families.</p>
-      <p>No agent sees market prices or DART's numbers. Their answers will be combined into one forecast.</p>
+      <p>WOTA is built for any question, from a trial's primary endpoint to an FDA decision. A panel of agents answers independently. Each sees a different slice of the information, and the panel spans several AI model families. Their answers are combined into one forecast.</p>
     </article>
   </div>
 </section>

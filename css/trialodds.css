@@ -22,7 +22,7 @@
            border-radius: 99px; white-space: nowrap; }
 .tol-brand .tol-tag { color: var(--gold); }
 .tol-hero h1 { font-size: clamp(33px, 6vw, 72px); line-height: 1.02; font-weight: 900; letter-spacing: -0.025em; }
-.tol-hero h1 span { display: block; font-weight: 300; letter-spacing: -0.02em; margin-top: 10px; }
+.tol-hero h1 span { display: block; font-size: max(24px, .6em); font-weight: 300; letter-spacing: -0.01em; margin-top: clamp(12px, 1.5vw, 18px); }
 .tol .tol-lead { margin: 24px 0 32px; font-size: 19px; color: #cfcdc4; max-width: 31em; }
 .tol-btn { display: inline-block; background: var(--gold); color: var(--charcoal); font-weight: 700; text-decoration: none;
            padding: 13px 22px; border-radius: 6px; }
