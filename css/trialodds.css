@@ -97,6 +97,11 @@
 .tol-note button:hover { text-decoration-style: solid; text-decoration-color: var(--amber); }
 
 @media (min-width: 768px) { .tol-hero { padding: 150px 0 96px; } .tol-hero-sm { padding: 116px 0 32px; } }
+/* Landing page headline: one line on desktop, two below that. */
+@media (min-width: 992px) {
+  .tol-hero:not(.tol-hero-sm) h1 { font-size: min(5.4vw, 66px); white-space: nowrap; }
+  .tol-hero h1 br { display: none; }
+}
 @media (max-width: 860px) {
   .tol-pair { grid-template-columns: minmax(0, 1fr); }
   .tol-methods { padding-top: 60px; padding-bottom: 64px; }
