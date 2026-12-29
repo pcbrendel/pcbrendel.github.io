@@ -24,8 +24,7 @@ css: "/css/trialodds.css"
   <h2>Two ways to forecast with agents</h2>
   <div class="tol-pair">
     <article class="tol-dart">
-      <div class="tol-name">DART</div>
-      <div class="tol-full">Drug Approval Release Timing</div>
+      <h3>Many agents, one model</h3>
       <svg viewBox="0 0 480 300" role="img" aria-label="A loop of five steps around one model: gather evidence, propose a change, challenge it, build and test, update the model">
         <circle cx="240" cy="150" r="105" fill="none" stroke="#1f4e9c" stroke-opacity=".3" stroke-width="2"/>
         <path d="M186 172 C214 172 218 112 240 112 S266 172 294 172 Z" fill="#1f4e9c" fill-opacity=".14" stroke="#1f4e9c" stroke-width="2.5"/>
@@ -38,12 +37,15 @@ css: "/css/trialodds.css"
         <text x="148" y="264" text-anchor="middle">Build and test</text>
         <text x="122" y="112" text-anchor="end"><tspan x="122">Update</tspan><tspan x="122" dy="19">the model</tspan></text>
       </svg>
-      <h3>Many agents, one model</h3>
-      <p>DART forecasts FDA approvals. Each drug gets a single simulation of its path to a decision, and agents keep improving it: one proposes a change, another challenges it, and only changes that pass a second review go in.</p>
+      <p>Each question gets a single model, and agents keep improving it: one proposes a change, another challenges it, and only changes that pass a second review go in.</p>
+      <div class="tol-use">
+        <div class="tol-name">DART</div>
+        <div class="tol-full">Drug Approval Release Timing</div>
+        <p>Forecasts whether and when a drug wins FDA approval.</p>
+      </div>
     </article>
     <article class="tol-wota">
-      <div class="tol-name">WOTA <span class="tol-tag">In development</span></div>
-      <div class="tol-full">Wisdom of the Agents</div>
+      <h3>Many agents, many forecasts</h3>
       {% comment %} One row per kind of information, two model families on each. The logos are illustrative: Meta and Mistral are not in wota/panel.yaml (trialodds repo). Match them to the panel when WOTA launches. {% endcomment %}
       <svg viewBox="0 0 480 300" role="img" aria-label="Pairs of agents, each pair with different information, running on different AI models, such as OpenAI, Gemini, Grok, DeepSeek, Meta and Mistral. Each agent makes a forecast, and the forecasts combine into one">
         <defs>
@@ -79,8 +81,12 @@ css: "/css/trialodds.css"
         <circle cx="400" cy="150" r="17" fill="#11776a"/>
         <text class="tol-big" x="400" y="192" text-anchor="middle">One forecast</text>
       </svg>
-      <h3>Many agents, many forecasts</h3>
-      <p>WOTA is built for any question, from a trial's primary endpoint to an FDA decision. A panel of agents answers independently. Each sees a different slice of the information, and the panel spans several AI model families. Their answers are combined into one forecast.</p>
+      <p>A panel of agents answers each question independently. Each sees a different slice of the information, and the panel spans several AI model families. Their answers are combined into one forecast.</p>
+      <div class="tol-use">
+        <div class="tol-name">WOTA</div>
+        <div class="tol-full">Wisdom of the Agents</div>
+        <p>Takes on any question, from a trial's primary endpoint to an FDA decision.</p>
+      </div>
     </article>
   </div>
 </section>

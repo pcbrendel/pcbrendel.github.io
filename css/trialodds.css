@@ -52,9 +52,16 @@
 .tol-pair svg { width: 100%; height: auto; display: block; margin: 22px 0 18px; }
 .tol-pair svg text { font: 500 15px var(--font-sans); fill: var(--t-ink-2); }
 .tol-pair svg .tol-big { font-weight: 700; fill: var(--t-ink); }
-.tol-pair h3 { font-size: 26px; font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
+.tol-pair h3 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .tol-pair p { max-width: 34em; }
-.tol-pair p + p { margin-top: 10px; color: var(--t-ink-2); }
+/* A forecaster that uses the approach above it. */
+.tol-use { margin-top: 24px; padding: 18px 20px; border-radius: 8px; background: color-mix(in srgb, var(--c) 7%, #fff); }
+.tol-use p { margin-top: 8px; }
+/* Side by side, the two panels share rows (title, graphic, text, box) so each part lines up. */
+@media (min-width: 861px) {
+  .tol-pair { row-gap: 0; }
+  .tol-pair article { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; }
+}
 .tol-token { animation: tol-spin 14s linear infinite; transform-origin: 240px 150px; }
 @keyframes tol-spin { to { transform: rotate(360deg); } }
 .tol-flow { stroke-dasharray: 3 9; animation: tol-flow 1.6s linear infinite; }
