@@ -65,20 +65,20 @@ css: "/css/trialodds.css"
         {% assign info = "chart,doc,pulse,news,bulb" | split: "," %}
         {% assign col1 = "grok,openai,meta,deepseek,openai" | split: "," %}
         {% assign col2 = "deepseek,gemini,grok,mistral,gemini" | split: "," %}
-        <g fill="none" stroke="#11776a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#d96a10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           {% for y in ys %}{% assign mid = y | plus: 11 %}<path opacity=".3" d="M72 {{ mid }} C100 {{ mid }} 100 {{ y }} 130 {{ y }} M72 {{ mid }} C100 {{ mid }} 100 {{ y | plus: 22 }} 130 {{ y | plus: 22 }} H180"/><use href="#tol-{{ info[forloop.index0] }}" x="34" y="{{ y | minus: 3 }}" width="28" height="28"/>{% endfor %}
         </g>
-        <g fill="none" stroke="#11776a" stroke-width="2">
+        <g fill="none" stroke="#d96a10" stroke-width="2">
           {% for y in ys %}{% assign y2 = y | plus: 22 %}{% capture a %}M150 {{ y }} C290 {{ y }} 310 150 400 150{% endcapture %}{% capture b %}M196 {{ y2 }} C290 {{ y2 }} 310 150 400 150{% endcapture %}
           <path opacity=".3" d="{{ a }}"/><path class="tol-flow" d="{{ a }}"/><path opacity=".3" d="{{ b }}"/><path class="tol-flow" d="{{ b }}"/>{% endfor %}
         </g>
-        <g fill="#fff" stroke="#11776a" stroke-width="2">
+        <g fill="#fff" stroke="#d96a10" stroke-width="2">
           {% for y in ys %}<circle cx="150" cy="{{ y }}" r="18"/><circle cx="196" cy="{{ y | plus: 22 }}" r="18"/>{% endfor %}
         </g>
         <g fill="#161614">
           {% for y in ys %}<use href="#tol-{{ col1[forloop.index0] }}" x="139" y="{{ y | minus: 11 }}" width="22" height="22"/><use href="#tol-{{ col2[forloop.index0] }}" x="185" y="{{ y | plus: 11 }}" width="22" height="22"/>{% endfor %}
         </g>
-        <circle cx="400" cy="150" r="17" fill="#11776a"/>
+        <circle cx="400" cy="150" r="17" fill="#d96a10"/>
         <text class="tol-big" x="400" y="192" text-anchor="middle">One forecast</text>
       </svg>
       <p>A panel of agents answers each question independently. Each sees a different slice of the information, and the panel spans several AI model families. Their answers are combined into one forecast.</p>

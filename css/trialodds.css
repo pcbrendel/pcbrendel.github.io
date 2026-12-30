@@ -1,7 +1,7 @@
 /* Shared by both Trial Odds pages: the landing page (trialodds/index.html: charcoal text hero, two method panels, a ledger
    of latest forecasts) and the charts (trialodds/forecasts.html: a compact version of the hero; its own styles are in the page). */
 .tol {
-  --bone: #f4f3ee; --dart: #1f4e9c; --wota: #11776a; --market: #d96a10; --market-text: #a84e05;
+  --bone: #f4f3ee; --dart: #1f4e9c; --wota: #d96a10; --market: #0a9b6b; --market-text: #087a54;
   --t-ink: #1b1b1a; --t-ink-2: #52514e; --rule: #cfcec5;
   display: block; color: var(--t-ink); font-size: 17px; line-height: 1.55;
   overflow-x: clip;   /* the slide-in when switching drugs would otherwise widen the page on phones */

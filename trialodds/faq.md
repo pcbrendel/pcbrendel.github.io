@@ -20,4 +20,4 @@ DART (Drug Approval Release Timing) makes daily forecasts of whether each drug g
 
 ### How do I read the charts?
 
-<b class="to-c-model">Blue</b> is DART's forecast and its 80% range. <b class="to-c-market">Orange</b> is Kalshi's price and bid–ask band.
+<b class="to-c-model">Blue</b> is DART's forecast and its 80% range. <b class="to-c-market">Green</b> is Kalshi's price and bid–ask band.
