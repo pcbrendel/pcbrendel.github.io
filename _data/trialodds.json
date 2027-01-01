@@ -5231,9 +5231,9 @@
      "model": 0.4006,
      "model_p10": 0.2802,
      "model_p90": 0.5226,
-     "kalshi_bid": 0.68,
+     "kalshi_bid": 0.69,
      "kalshi_ask": 0.75,
-     "kalshi_mid": 0.715,
+     "kalshi_mid": 0.72,
      "model_version": "0.8"
     }
    ],
