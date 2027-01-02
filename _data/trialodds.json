@@ -4789,7 +4789,7 @@
    "slug": "vamikibart",
    "drug": "Vamikibart",
    "model_version": "0.8",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "kalshi_url": "https://kalshi.com/markets/kxvamikibart",
    "rows": [
     {
@@ -5234,6 +5234,18 @@
      "kalshi_bid": 0.69,
      "kalshi_ask": 0.75,
      "kalshi_mid": 0.72,
+     "model_version": "0.8"
+    },
+    {
+     "as_of": "2027-01-02",
+     "outcome": "a full approval or an accelerated approval",
+     "deadline": "2027-08-01",
+     "model": 0.4006,
+     "model_p10": 0.2802,
+     "model_p90": 0.5226,
+     "kalshi_bid": 0.68,
+     "kalshi_ask": 0.75,
+     "kalshi_mid": 0.715,
      "model_version": "0.8"
     }
    ],
